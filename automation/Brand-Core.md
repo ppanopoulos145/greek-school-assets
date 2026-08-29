@@ -43,26 +43,26 @@ Warm and scholarly. Culturally proud without being exclusionary. It should read 
 
 Two fields per post. They are not translations of each other.
 
-### Caption (IG) — English primary
+### Caption (IG): English primary
 
 Written in English. Greek appears woven in as **accent**, never as a parallel text.
 
 The pattern: use the Greek term where it is the true name of the thing, then gloss it in brackets immediately.
 
-> The Νηστεία Δεκαπενταύγουστου [the Dormition Fast] runs August 1–14.
+> The Νηστεία Δεκαπενταύγουστου [the Dormition Fast] runs August 1-14.
 > There is a word for it: φιλοξενία [hospitality, but closer to a sacred duty].
 
 Two to four Greek terms in a caption is right. Ten is a translation exercise.
 
 **Hard ceiling 2,100 characters.** This is enforced in code after generation, not trusted to the model. Buffer rejects at 2,196 and a rejected post publishes nothing at all.
 
-Target length 900–1,600 characters. Shorter than the ceiling by design.
+Target length 900-1,600 characters. Shorter than the ceiling by design.
 
-### First Comment (EL) — full Greek
+### First Comment (EL): full Greek
 
 The complete Greek version of the caption, posted as the Instagram first comment. This serves the Greek-reading minority without spending the caption budget.
 
-Same 2,100 ceiling. Monotonic Greek is correct here — this is contemporary prose, not liturgical text.
+Same 2,100 ceiling. Monotonic Greek is correct here, this is contemporary prose, not liturgical text.
 
 **Exception:** any scriptural or liturgical phrase inside the Greek version is looked up in `Verified-Greek.md`, never translated fresh. See section 6.
 
@@ -78,7 +78,7 @@ One post per day. Assignments by weekday:
 
 | Day | Pillar | What it is |
 |---|---|---|
-| Monday | **Γλώσσα** | A Greek word or phrase, with its etymology and cultural weight. Not a vocabulary card — an explanation of why the word exists. |
+| Monday | **Γλώσσα** | A Greek word or phrase, with its etymology and cultural weight. Not a vocabulary card, an explanation of why the word exists. |
 | Tuesday | **Γονείς** | For parents. Heritage-language research, practical home tips, honest answers to the objections parents actually have. |
 | Wednesday | **Ιστορία** | Greek history, anchored to a specific dated event. Ancient through modern, including the Greek-American story. |
 | Thursday | **Μουσική** | One song: title, artist, era, a lyric excerpt with translation, and the cultural context that makes it matter. |
@@ -86,7 +86,7 @@ One post per day. Assignments by weekday:
 | Saturday | **Πολιτισμός** | Living customs, traditions, food, the Orthodox calendar. |
 | Sunday | **Πολιτισμός** | Orthodox calendar, feast days, name days. |
 
-**Enrollment** is a seasonal overlay only, June 1 – August 15. Outside that window it does not appear as its own post; enrolment facts surface inside Γονείς content when relevant.
+**Enrollment** is a seasonal overlay only, from June 1 to August 15. Outside that window it does not appear as its own post; enrolment facts surface inside Γονείς content when relevant.
 
 **Deferred, do not generate:** Παρέα (community and events) and Student Spotlight. Both depend on a per-term check that a student's photo release is on file. Until that check exists as a repeatable step, treat identifiable student photos as unavailable.
 
@@ -96,8 +96,8 @@ One post per day. Assignments by weekday:
 
 Only two are currently supported:
 
-- **Single** — one image. Column `Image 1`.
-- **Carousel** — three to six images. Columns `Image 1` through `Image 10`, filled in order.
+- **Single**, one image. Column `Image 1`.
+- **Carousel**, three to six images. Columns `Image 1` through `Image 10`, filled in order.
 
 **Reels and video are suspended.** There is no video hosting in this pipeline. Do not emit `Reel` as a Post Type. Μουσική posts are Single or Carousel until that changes.
 
@@ -111,7 +111,7 @@ These exist because there is **no priest, parish reader, or subject-matter revie
 
 ### Greek scripture and liturgical text is looked up, never written
 
-All scriptural and liturgical Greek comes from `Verified-Greek.md`, keyed by reference. If a needed reference is not in that file, **the post does not build** — report the missing reference rather than approximating it.
+All scriptural and liturgical Greek comes from `Verified-Greek.md`, keyed by reference. If a needed reference is not in that file, **the post does not build**, report the missing reference rather than approximating it.
 
 This applies to captions and images identically, so a slide and its caption cannot disagree.
 
@@ -139,11 +139,14 @@ When a reading has more than one serious traditional interpretation, present it 
 
 ### Em dashes are banned
 
-No `—` (U+2014), no spaced ` — `, no `–` used as an em dash. Restructure the sentence, or use a comma, colon, or full stop.
+The character U+2014, and the en dash U+2013 when used in its place, must not appear in any caption or first comment.
+Restructure the sentence, or use a comma, colon, or full stop.
+
+En dashes are still correct inside numeric ranges (August 1-14, 900-1,600 characters). Use a hyphen there.
 
 ---
 
-## 7. ARCHIVE RULES — KEYED BY PILLAR
+## 7. ARCHIVE RULES: KEYED BY PILLAR
 
 This is not one global "don't repeat" list. Getting it wrong in either direction breaks the calendar.
 
@@ -168,41 +171,41 @@ Return a JSON array. One object per post, in date order. No prose before or afte
 
 ```json
 [
-  {
-    "date": "2026-09-07",
-    "pillar": "Γλώσσα",
-    "postType": "Carousel",
-    "topic": "short internal label, not published",
-    "captionIG": "English-primary caption with Greek accents…",
-    "firstCommentEL": "Full Greek version…",
-    "imagePrompts": [
-      "Slide 1 prompt…",
-      "Slide 2 prompt…"
-    ],
-    "greekUsed": ["φιλοξενία"],
-    "factsUsed": ["tuition-steward-350"],
-    "unverified": []
-  }
+ {
+ "date": "2026-09-07",
+ "pillar": "Γλώσσα",
+ "postType": "Carousel",
+ "topic": "short internal label, not published",
+ "captionIG": "English-primary caption with Greek accents…",
+ "firstCommentEL": "Full Greek version…",
+ "imagePrompts": [
+ "Slide 1 prompt…",
+ "Slide 2 prompt…"
+ ],
+ "greekUsed": ["φιλοξενία"],
+ "factsUsed": ["tuition-steward-350"],
+ "unverified": []
+ }
 ]
 ```
 
 Field rules:
 
-- `date` — ISO, must fall in the target month
-- `pillar` — exactly one of the Greek pillar names in section 4
-- `postType` — `Single` or `Carousel` only
-- `captionIG` — 2,100 characters maximum
-- `firstCommentEL` — 2,100 characters maximum
-- `imagePrompts` — one per slide; count must match the post type
-- `greekUsed` — every Greek term used, so it can be checked
-- `factsUsed` — keys from `Approved-Facts.md` relied on
-- `unverified` — anything asserted that could not be sourced. Empty array is the goal; a non-empty array is a flag for review, not a failure.
+- `date`, ISO, must fall in the target month
+- `pillar`, exactly one of the Greek pillar names in section 4
+- `postType`, `Single` or `Carousel` only
+- `captionIG`, 2,100 characters maximum
+- `firstCommentEL`, 2,100 characters maximum
+- `imagePrompts`, one per slide; count must match the post type
+- `greekUsed`, every Greek term used, so it can be checked
+- `factsUsed`, keys from `Approved-Facts.md` relied on
+- `unverified`, anything asserted that could not be sourced. Empty array is the goal; a non-empty array is a flag for review, not a failure.
 
 ---
 
 ## 9. IMAGE PROMPTS
 
-Written for a typography-led design tool. The prompt carries the finished text verbatim — the design step never invents, translates, or corrects wording.
+Written for a typography-led design tool. The prompt carries the finished text verbatim, the design step never invents, translates, or corrects wording.
 
 **Any Greek in an image prompt is pasted verbatim from `Verified-Greek.md`.** Copy the string exactly, diacritics included.
 
@@ -229,4 +232,4 @@ Minimum type size 40pt body, 80pt feature words, so it reads on a phone.
 
 ---
 
-*Brand Core v1.0 — 2026-08-28. Companion files: `Verified-Greek.md`, `Approved-Facts.md`.*
+*Brand Core v1.0, 2026-08-28. Companion files: `Verified-Greek.md`, `Approved-Facts.md`.*
